@@ -14,7 +14,9 @@ ADMIN_PORT=8088
 
 # DNS-over-TLS on TCP 853 for Android's Private DNS setting (dnsdist in front
 # of the same dnsmasq). It reuses the certificate Caddy keeps for DOT_HOST,
-# which must be one of PUBLIC_HOST / PUBLIC_ALIASES.
+# which must be one of PUBLIC_HOST / PUBLIC_ALIASES. Its DNS record must stay DNS-only
+# (grey cloud): every other husimi.ai host is behind the Cloudflare proxy, which
+# cannot carry TCP 853, and phones have this name set as their Private DNS.
 DOT_HOST=dns.husimi.ai
 CADDY_CERTS=/var/lib/caddy/.local/share/caddy/certificates
 
