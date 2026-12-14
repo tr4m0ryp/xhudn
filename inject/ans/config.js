@@ -16,6 +16,8 @@ AnsHide.rules = {
   // Always shown, even inside a hidden course: pages and items whose text
   // names one of these (assignment pages, their results, list rows).
   allow: [/Huiswerk\s*Regress/i],
+  // Single result pages taken down: opening them redirects home.
+  results: ["26536915"],
 };
 
 // The smallest page element that is one item: home cards, calendar events and
@@ -29,4 +31,5 @@ AnsHide.matches = function (text) {
 };
 
 AnsHide.blockedPath = (path) =>
-  AnsHide.rules.courses.some((c) => new RegExp(`/courses/${c.id}(/|$)`).test(path));
+  AnsHide.rules.courses.some((c) => new RegExp(`/courses/${c.id}(/|$)`).test(path)) ||
+  AnsHide.rules.results.some((id) => new RegExp(`/results/${id}(/|$)`).test(path));

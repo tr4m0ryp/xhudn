@@ -93,6 +93,13 @@
       "to": "/"
     },
     {
+      "note": "ANS result 26536915 taken down: its page bounces to the dashboard before it loads",
+      "action": "redirect",
+      "host": "ans.uva.nl",
+      "path": "^(/universities/\\d+)?/results/26536915(/|$|\\?|#)",
+      "to": "/"
+    },
+    {
       "note": "Statistisch Redeneren + Lineaire algebra NS hidden: course pages bounce to the dashboard",
       "action": "redirect",
       "host": "canvas.uva.nl",
