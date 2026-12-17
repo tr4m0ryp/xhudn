@@ -142,6 +142,27 @@
       "match": "\"is_announcement\":\\s*false"
     },
     {
+      "note": "Geneeskunde announcement 1202579 'ProF niet meer toegankelijk' taken down: its page bounces to the dashboard",
+      "action": "redirect",
+      "host": "canvas.uva.nl",
+      "path": "^/courses/59271/discussion_topics/1202579(/|$|\\?|#)",
+      "to": "/"
+    },
+    {
+      "note": "Announcement 1202579: its own API endpoints (topic, view, entries) answer 404",
+      "action": "block",
+      "host": "canvas.uva.nl",
+      "path": "^/api/v1/courses/59271/discussion_topics/1202579(/|$|\\?)",
+      "status": 404
+    },
+    {
+      "note": "Announcement 1202579: dropped from every API list and GraphQL by id or title, whatever its type fields say",
+      "action": "drop",
+      "host": "canvas.uva.nl",
+      "path": "^/api/",
+      "match": "(?i)discussion_topics/1202579\\b|\"(?:_?id|plannable_id)\":\\s*\"?1202579\\b|ProF niet meer toegankelijk"
+    },
+    {
       "note": "Announcements index bounces to the dashboard in every course except WDD-1 (59300), whose index shows only its allowed announcements",
       "action": "redirect",
       "host": "canvas.uva.nl",
