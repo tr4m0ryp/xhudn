@@ -50,6 +50,8 @@ class Rule:
         self.body = d.get("body", "")
         self.ctype = d.get("content_type", "application/json")
         # freeze: requests whose Referer matches are frozen with the page.
+        # block/redirect/replace/drop: the rule applies only to requests
+        # whose Referer matches (files fetched from one page, say).
         self.referer = re.compile(d["referer"]) if d.get("referer") else None
         # freeze with `site`: every request to the host, any method. Answers
         # are recorded until `capture_until` (ISO UTC), then the site is sealed:
@@ -61,9 +63,11 @@ class Rule:
     def sealed(self) -> bool:
         return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()) >= self.capture_until
 
-    def matches(self, host: str, method: str, path: str, request_text: str = "") -> bool:
+    def matches(self, host: str, method: str, path: str, request_text: str = "", referer: str = "") -> bool:
         return (
             host_matches(self.host, host)
+            and (self.referer is None or self.action in ("freeze", "baseline")
+                 or self.referer.search(referer) is not None)
             and (not self.method or self.method == method)
             and self.path.search(path) is not None
             and (self.request is None or self.request.search(request_text) is not None)
@@ -91,8 +95,8 @@ class RuleSet:
                 return h
         return None
 
-    def matching(self, action: str, host: str, method: str, path: str, request_text: str = ""):
-        return [r for r in self.rules if r.action == action and r.matches(host, method, path, request_text)]
+    def matching(self, action: str, host: str, method: str, path: str, request_text: str = "", referer: str = ""):
+        return [r for r in self.rules if r.action == action and r.matches(host, method, path, request_text, referer)]
 
 
 def build_bundle(files: list[str]) -> str:

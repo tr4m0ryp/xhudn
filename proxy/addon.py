@@ -107,14 +107,14 @@ class Anssis:
                 return
             flow.metadata["anssis_frozen"] = k
 
-        for rule in rs.matching("block", host, req.method, req.path, text):
+        for rule in rs.matching("block", host, req.method, req.path, text, referer):
             headers = {"Cache-Control": "no-store"}
             if rule.body:
                 headers["Content-Type"] = rule.ctype
             flow.response = http.Response.make(rule.status, rule.body.encode(), headers)
             record("block", host, req.path, rule.note, **who)
             return
-        for rule in rs.matching("redirect", host, req.method, req.path, text):
+        for rule in rs.matching("redirect", host, req.method, req.path, text, referer):
             if req.path != rule.to:
                 flow.response = http.Response.make(302, b"", {"Location": rule.to, "Cache-Control": "no-store"})
                 record("redirect", host, req.path, rule.note, **who)
@@ -160,7 +160,7 @@ class Anssis:
             freeze.save(k, req.path, resp.status_code, list(resp.headers.items(multi=True)), body)
             record("freeze", req.host, req.path, "snapshot taken", **who)
 
-        for rule in rs.matching("replace", req.host, req.method, req.path):
+        for rule in rs.matching("replace", req.host, req.method, req.path, "", req.headers.get("referer", "")):
             if rule.type and TYPES.get(rule.type, rule.type) not in ctype:
                 continue
             text = resp.get_text(strict=False)
@@ -172,7 +172,7 @@ class Anssis:
                 record("replace", req.host, req.path, f"{rule.note} ({n}x)", **who)
 
         if "json" in ctype:
-            for rule in rs.matching("drop", req.host, req.method, req.path):
+            for rule in rs.matching("drop", req.host, req.method, req.path, "", req.headers.get("referer", "")):
                 text = resp.get_text(strict=False)
                 new, n = drop_json(text or "", rule.drop, rule.within)
                 if not rule.within and leaks(new, rule.drop):
