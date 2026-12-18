@@ -58,6 +58,47 @@
       "referer": "^https://student\\.uva\\.nl/studieresultaten(/|\\?|#|$)"
     },
     {
+      "note": "Stage ZSO 2 + ZSO 3 handed-in PDFs: submission details, preview and ?download= links bounce to the course home",
+      "action": "redirect",
+      "host": "canvas.uva.nl",
+      "path": "^/courses/59359/assignments/(?:673336|673342)/submissions(/|$|\\?|#)",
+      "to": "/courses/59359"
+    },
+    {
+      "note": "Stage ZSO 2 + ZSO 3: any file, download, preview or DocViewer request made from those assignment pages answers 404",
+      "action": "block",
+      "host": "canvas.uva.nl",
+      "path": "^/((courses|users|groups)/\\d+/)?files/\\d+|^/api/v1/(files/\\d+|canvadoc_session|canvadocs|crocodoc_session)|^/(courses|users)/[^?#]*/(download|preview)|[?&](download|preview|download_frd|inline)=",
+      "referer": "^https://canvas\\.uva\\.nl/courses/59359/assignments/(?:673336|673342)(/|\\?|#|$)",
+      "status": 404
+    },
+    {
+      "note": "Stage ZSO 2 + ZSO 3: file, preview and download links on the assignment page point nowhere",
+      "action": "replace",
+      "host": "canvas.uva.nl",
+      "path": "^/courses/59359/assignments/(?:673336|673342)/?(\\?|#|$)",
+      "type": "html",
+      "find": "href=\"[^\"]*(?:/files/\\d+|[?&](?:download|preview|download_frd|verifier)=|/submissions/\\d+)[^\"]*\"",
+      "with": "href=\"#\""
+    },
+    {
+      "note": "Stage ZSO 2 + ZSO 3: submission attachments emptied in the API and GraphQL data those pages load",
+      "action": "replace",
+      "host": "canvas.uva.nl",
+      "path": "^/api/(graphql|v1/courses/59359/assignments/(?:673336|673342)/submissions|v1/courses/59359/students/submissions)",
+      "referer": "^https://canvas\\.uva\\.nl/courses/59359/assignments/(?:673336|673342)(/|\\?|#|$)",
+      "find": "\"attachments\":\\s*\\[[^\\]]*\\]",
+      "with": "\"attachments\":[]"
+    },
+    {
+      "note": "Stage ZSO 2 + ZSO 3: own-submission API (any page) with attachments emptied",
+      "action": "replace",
+      "host": "canvas.uva.nl",
+      "path": "^/api/v1/courses/59359/assignments/(?:673336|673342)/submissions",
+      "find": "\"attachments\":\\s*\\[[^\\]]*\\]",
+      "with": "\"attachments\":[]"
+    },
+    {
       "note": "WDD-1 Deeltoets Cijfer + Score taken down: their pages bounce to the course home",
       "action": "redirect",
       "host": "canvas.uva.nl",
