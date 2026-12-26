@@ -19,6 +19,7 @@
 
   const urlId = (path.match(/\/courses\/(\d+)/) || [])[1];
   if (!urlId) return;
+  H.runModuleOrder();
 
   const isTopic = /\/courses\/\d+\/discussion_topics\/\d+/.test(path);
   // Discussions index (and /new etc.): the whole section is blocked.

@@ -17,6 +17,7 @@
         "canvas/ann_badge.js",
         "canvas/ann_index.js",
         "canvas/discussions.js",
+        "canvas/module_order.js",
         "canvas/main.js"
       ]
     },

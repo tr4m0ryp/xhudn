@@ -60,6 +60,15 @@ CanvasHide.hidden = [
   { id: "59697", textRe: /5092LAVN6Y|Lineaire algebra voor Natuur/i },
 ];
 
+// Module items moved in the list (see module_order.js), any course, by title:
+// `move` is placed directly after `after`.
+CanvasHide.moduleMoves = [
+  {
+    move: /^\s*ZSO:\s*Farmacodynamiek\b/i,
+    after: /^\s*ZSO:\s*Psychosespectrumstoornissen:\s*etiopathogenese\b/i,
+  },
+];
+
 // Every allowed announcement id, across courses.
 CanvasHide.annAllowIds = CanvasHide.courses.flatMap((c) => c.annAllow || []);
 
